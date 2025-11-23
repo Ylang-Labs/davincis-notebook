@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: #f6f0e6;
+  color: #1f1207;
+  font-family: var(--font-geist-sans), "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.paper-texture {
+  background-color: #f3e8d2;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(150, 104, 45, 0.08), transparent 35%),
+    radial-gradient(circle at 90% 10%, rgba(75, 47, 15, 0.08), transparent 30%),
+    linear-gradient(120deg, rgba(122, 80, 35, 0.06), transparent 40%),
+    linear-gradient(60deg, rgba(122, 80, 35, 0.06), transparent 40%),
+    radial-gradient(circle at 30% 80%, rgba(30, 19, 6, 0.04), transparent 30%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(90, 58, 28, 0.06),
+    0 30px 60px rgba(46, 27, 9, 0.14);
+}
+
+.ink-heading {
+  font-family: var(--font-davinci), var(--font-geist-sans), serif;
+  letter-spacing: 0.04em;
+}
+
+.faint-grid {
+  background-image:
+    linear-gradient(rgba(63, 43, 25, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 43, 25, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+}
