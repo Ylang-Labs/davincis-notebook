@@ -1,36 +1,61 @@
-# Old Inventor's Notebook Image Generator
+# DaVinci's Notebook Image Generator
 
-DaVinci-style inventor notebook renderer built with Next.js App Router. Provide a topic, and the backend crafts a parchment illustration with ink annotations via the OpenAI Images API.
+_Built with ❤️ by [@artreimus](https://github.com/artreimus) from [Ylang Labs](https://github.com/ylang-labs)_
+
+DaVinci-style inventor notebook renderer built on Next.js App Router. Provide a topic (or image), and the backend asks Gemini to craft a parchment illustration with ink annotations.
+
+## 📸 App
+
+![Animated demo](./public/sample/demo.gif)
+
+![Ferrari F1](./public/sample/ferrari-f1.png)
+![iPhone sketch](./public/sample/iphone.png)
+![Taipei 101](./public/sample/taipei-101.png)
 
 ## Prerequisites
 
-- Node.js 18+ (Next.js requirement)
-- `GEMINI_API_KEY` set in your environment (no `.env` committed). The API key is required for image generation.
+- Node.js 18+ and `pnpm` (preferred for lockfile consistency).
+- `GEMINI_API_KEY` available in your environment (see `.env.example`).
 
-## Setup
+## Getting Started
 
 ```bash
 pnpm install
 pnpm dev
-# or npm/yarn/bun if you prefer
+# then open http://localhost:3000
 ```
 
-Then visit `http://localhost:3000`.
+To run a production build: `pnpm build` then `pnpm start`.
 
 ## Usage
 
-1. Enter a topic like “Clockwork orchard pollination rig”.
-2. Press **Generate** to request a parchment-styled image. The prompt is trimmed to 140 characters to avoid noisy outputs.
+1. Enter a topic such as “Clockwork orchard pollination rig.”
+2. Click **Generate** to request a parchment-styled image. The prompt is trimmed server-side to keep outputs concise.
 3. Regenerate or download the PNG once it renders.
+4. Optionally supply an image; the API will transform it into the notebook style.
 
-## Commands
+## Environment
 
-- `pnpm dev` — run the dev server
-- `pnpm build` — production build
-- `pnpm start` — run the production server
-- `pnpm lint` — lint the project
+- Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY`.
+- Do not commit secrets; use local env files or deployment-specific secret stores.
 
-## Notes
+## Development Commands
 
-- The generation endpoint lives at `app/api/generate/route.ts` and uses model `gpt-image-1` with `b64_json` responses.
-- Styling leans into parchment textures and ink notes to match the “old inventor’s notebook” brief.
+- `pnpm dev` — run the dev server.
+- `pnpm build` — production bundle.
+- `pnpm start` — serve the production build.
+- `pnpm lint` — ESLint (Next.js/TypeScript).
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+**⭐ If you find this project useful, please give it a star! ⭐**
+
+Built with ❤️ by [@artreimus](https://github.com/artreimus) from [Ylang Labs](https://github.com/ylang-labs)
+
+</div>

@@ -129,7 +129,7 @@ export default function Home() {
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
             <p className="ink-heading text-3xl sm:text-4xl">
-              Old Inventor&apos;s Notebook
+              DaVinci&apos;s Notebook
             </p>
             <p className="max-w-2xl text-base text-[#4b2e16]">
               Turn any topic into a DaVinci-style notebook sketch with aged
